@@ -46,15 +46,28 @@ git clone https://github.com/ramirez-ai-labs/codex-systems-lab
 cd codex-systems-lab
 ```
 
-## 2. Set up the virtual environment (recommended)
+## 2. Set up the virtual environment
+
+Use Python 3.12, the version pinned by the repo and used by the docs workflow.
+
+On Windows (PowerShell):
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+On macOS or Linux:
 
 ```bash
-python -m venv .venv
-.\.venv\Scripts\Activate  # Windows
-pip install -r requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ## 3. Run your first experiment
+
+On Windows, use `.\.venv\Scripts\python.exe` for the command below.
 
 ```bash
 python 01_inference_profiling/benchmark_cpu_vs_gpu.py
