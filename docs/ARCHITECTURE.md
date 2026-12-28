@@ -11,7 +11,7 @@ Real Hardware Environment
     ↓
 01. Inference Profiling
     ├─ Measures: latency, throughput, KV-cache, quantization
-    ├─ Outputs: RESULTS_*.md, performance data
+    ├─ Prints: performance measurements. Committed RESULTS_*.md files document prior runs.
     └─ Feeds into: 05 (System Diagrams)
     ↓
 02. Light Fine-Tuning
@@ -45,12 +45,12 @@ Real Hardware Environment
 **Purpose:** Establish ground truth about model performance on real hardware.
 
 **Files:**
-- `benchmark_cpu_vs_gpu.py` → Single-token latency comparison
+- `benchmark_cpu_vs_gpu.py` → Average latency for generation capped at 32 new tokens
 - `benchmark_batching_effects.py` → Throughput at different batch sizes
 - `benchmark_kv_cache_analysis.py` → Token generation speedup (methodological insights)
 - `benchmark_quantization_comparison.py` → FP32 vs INT8 tradeoffs
 
-**Outputs:** RESULTS_*.md files with:
+**Committed results:** RESULTS_*.md files with:
 - Raw measurements
 - Run-to-run variance
 - Hardware specifications
