@@ -8,6 +8,8 @@ It's intentionally CPU-friendly and structured like a research notebook: each ex
 its own script and a `RESULTS.md` documenting what was actually run, including where things
 didn't fully work.
 
+In six CPU-only runs on an Intel i5-8210Y MacBook Air, DistilGPT-2 took **1.05–7.39 seconds** on average to generate 32 tokens. The spread reflects run-to-run variability on that machine. See the [hardware and raw results](01_inference_profiling/RESULTS_cpu_vs_gpu.md).
+
 ---
 
 # 🔍 **Why This Lab Exists**
@@ -58,7 +60,7 @@ pip install -r requirements.txt
 python 01_inference_profiling/benchmark_cpu_vs_gpu.py
 ```
 
-Results appear in `01_inference_profiling/RESULTS_cpu_vs_gpu.md`.
+The script prints latency to the terminal. The [committed results](01_inference_profiling/RESULTS_cpu_vs_gpu.md) document earlier runs and their hardware. The first run downloads DistilGPT-2 if it is missing from the model cache.
 
 ---
 
